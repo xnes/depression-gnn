@@ -1,0 +1,2 @@
+model,epoch,dev F1 macro (selected),dev ROC-AUC (selected),"dev F1 macro, other seeds","dev ROC-AUC, other seeds","best-epoch F1, other seeds"
+InductGCN (prior-work settings),218,0.741,0.603,0.688 ± 0.025,0.606 ± 0.006,0.727 ± 0.033
