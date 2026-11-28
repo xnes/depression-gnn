@@ -9,7 +9,7 @@ import torch  # noqa: E402
 
 from src.paper1_graph_model import dev_protocol as dp  # noqa: E402
 from src.paper1_graph_model import experiment as ex  # noqa: E402
-from tests.test_experiment import CATS, HP, _cohort  # noqa: E402
+from test_experiment import CATS, HP, _cohort  # noqa: E402  (pytest puts tests/ on sys.path)
 
 CPU = torch.device("cpu")
 
@@ -27,6 +27,16 @@ def test_dev_curve_and_best_epoch(arch: str, graph: str, views: tuple) -> None:
     assert 1 <= best["epoch"] <= HP["epochs"] and 0 <= best["f1_macro"] <= 1
     f1, _ = dp.curve_scores(dev.y, curve)
     assert best["f1_macro"] == pytest.approx(f1.max())
+
+
+def test_prior_work_settings() -> None:
+    spec = ex.ModelSpec("dev-prior", "inductgcn", "words", ())
+    train, dev = _cohort("train", 20, 8), _cohort("dev", 8, 9)
+    hp = {**dp.PRIOR_WORK_HP, "lr": 1e-3, "epochs": 5}
+    curve = dp.dev_curve(spec, hp, train, dev, seed=0, device=CPU, prior_work=True)
+    assert curve.shape == (5, 8) and np.all((curve >= 0) & (curve <= 1))
+    with pytest.raises(ValueError):
+        dp.dev_curve(ex.ModelSpec("x", "gcn", "empath", (), CATS), hp, train, dev, 0, CPU, prior_work=True)
 
 
 def test_tune_dev_and_seed_spread() -> None:
