@@ -1,0 +1,68 @@
+{
+  "InductGCN": {
+    "params": {
+      "lr": 0.0004059611610484307,
+      "weight_decay": 0.0005603803105930283,
+      "epochs": 450,
+      "m": 2.8736874205941256
+    },
+    "cv_pr_auc": 0.5189751790495908,
+    "n_trials": 30,
+    "space": "restricted"
+  },
+  "GAT text-only": {
+    "params": {
+      "lr": 0.0002051338263087451,
+      "weight_decay": 0.00010255552094216992,
+      "epochs": 300,
+      "m": 4.598528437324806
+    },
+    "cv_pr_auc": 0.47388013699370457,
+    "n_trials": 30,
+    "space": "restricted"
+  },
+  "GCN+GAT hybrid": {
+    "params": {
+      "lr": 0.00020057247980860625,
+      "weight_decay": 0.0038151909356390163,
+      "epochs": 450,
+      "m": 4.842623593702834
+    },
+    "cv_pr_auc": 0.49278800492970254,
+    "n_trials": 30,
+    "space": "restricted"
+  },
+  "EmpathGCN": {
+    "params": {
+      "lr": 0.005397240148364171,
+      "weight_decay": 0.00016309127624404912,
+      "epochs": 400,
+      "m": 2.468648311640725
+    },
+    "cv_pr_auc": 0.6382832500400348,
+    "n_trials": 30,
+    "space": "restricted"
+  },
+  "GAT-GCN-FeExtr (Empath graph)": {
+    "params": {
+      "lr": 0.002411713410724161,
+      "weight_decay": 0.00011709584632677918,
+      "epochs": 600,
+      "m": 3.288036619899568
+    },
+    "cv_pr_auc": 0.5823377356546126,
+    "n_trials": 30,
+    "space": "restricted"
+  },
+  "GAT-GCN-FeExtr (word graph)": {
+    "params": {
+      "lr": 0.0001794662726839833,
+      "weight_decay": 0.000981709307142642,
+      "epochs": 350,
+      "m": 3.0187305646600144
+    },
+    "cv_pr_auc": 0.4981308088264001,
+    "n_trials": 30,
+    "space": "restricted"
+  }
+}

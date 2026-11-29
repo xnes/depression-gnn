@@ -1,5 +1,5 @@
 model,cohort,n,positives,tau,F1 macro,F1 95% CI,recall,precision,specificity,ROC-AUC,PR-AUC,FN,FP
-InductGCN,asr_daic_test,46,14,0.6,0.6734,"[0.521, 0.802]",0.714,0.5,0.688,0.65,0.481,4,10
+InductGCN,asr_daic_test,46,14,0.6,0.5217,"[0.380, 0.652]",0.857,0.375,0.375,0.658,0.505,2,20
 GAT text-only,asr_daic_test,46,14,0.6,0.6349,"[0.480, 0.760]",0.714,0.455,0.625,0.643,0.475,4,12
 GCN+GAT hybrid,asr_daic_test,46,14,0.6,0.6157,"[0.470, 0.751]",0.714,0.435,0.594,0.656,0.459,4,13
 EmpathGCN,asr_daic_test,46,14,0.46,0.5893,"[0.435, 0.720]",0.643,0.409,0.594,0.703,0.475,5,13

@@ -1,0 +1,7 @@
+model,epoch,dev F1 macro (selected),dev ROC-AUC (selected),"dev F1 macro, other seeds","dev ROC-AUC, other seeds","best-epoch F1, other seeds"
+InductGCN,39,0.683,0.56,0.626 ± 0.028,0.561 ± 0.007,0.678 ± 0.005
+GAT text-only,55,0.785,0.69,0.365 ± 0.104,0.540 ± 0.067,0.615 ± 0.047
+GCN+GAT hybrid,322,0.741,0.623,0.517 ± 0.047,0.543 ± 0.025,0.679 ± 0.056
+EmpathGCN,88,0.795,0.79,0.606 ± 0.054,0.753 ± 0.027,0.750 ± 0.026
+GAT-GCN-FeExtr (Empath graph),322,0.766,0.762,0.609 ± 0.057,0.712 ± 0.040,0.719 ± 0.045
+GAT-GCN-FeExtr (word graph),219,0.741,0.595,0.593 ± 0.048,0.555 ± 0.027,0.672 ± 0.042

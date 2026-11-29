@@ -1,14 +1,15 @@
 {
   "InductGCN": {
     "params": {
-      "lr": 0.0004059611610484307,
-      "weight_decay": 0.0005603803105930283,
+      "lr": 0.0007352181169845961,
+      "weight_decay": 0.003905063599126516,
       "epochs": 450,
-      "m": 2.8736874205941256
+      "m": 4.50816155077815
     },
-    "cv_pr_auc": 0.5189751790495908,
+    "cv_pr_auc": 0.5304647974387368,
     "n_trials": 30,
-    "space": "restricted"
+    "space": "restricted",
+    "study": "v2.2-inductgcn-2layer"
   },
   "GAT text-only": {
     "params": {

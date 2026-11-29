@@ -64,3 +64,17 @@ any change of tau from these values is reported, not corrected.
 | GAT-GCN-FeExtr (word graph) | 0.60 | 28 |
 
 Main model, fixed before this run: GAT-GCN-FeExtr (Empath graph).
+
+## Amendment 2026-11-29 (recorded after scoring): InductGCN baseline corrected
+
+`models.InducTGCN` skipped the first graph propagation: it computed Z = A ReLU(X W0) W1, a one-layer
+variant, whereas the published baseline is the two-layer GCN Z = A ReLU(A X W0) W1 (Burdisso et al.,
+arXiv 2307.00920, Eqs. 2-3; `InducTGCN` in `main.py` of idiap/Node_weighted_GCN_for_depression_detection).
+The class was corrected and a test checks it against that formula.
+
+Only InductGCN is re-tuned and re-scored, with everything above unchanged (cohorts, features, space,
+objective, folds, seeds, threshold rule), under the new Optuna study `InductGCN [v2.2-inductgcn-2layer]`
+(last section of `notebooks/02_experiments.ipynb`). No other model, threshold or probability changes,
+and the main model is not affected. The superseded one-layer results are kept next to the new ones with
+the suffix `_onelayer` (`results/experiments/v2/` and `OUTPUT_DIR`). The held-out cohorts are scored a
+second time for this baseline only; this is disclosed in the paper.
