@@ -1,26 +1,27 @@
 {
   "InductGCN": {
     "params": {
-      "lr": 0.009526429068270885,
-      "weight_decay": 6.437363824986846e-05,
-      "epochs": 300,
-      "m": 3.133021555351872
+      "lr": 0.004622589001020831,
+      "weight_decay": 0.0001329377199163636,
+      "epochs": 350,
+      "m": 2.5502135295603017
     },
-    "epoch": 39,
-    "f1_last": 0.611764705882353,
-    "f1_macro": 0.6826923076923077,
-    "roc_auc": 0.5595238095238095,
-    "roc_auc_last": 0.5515873015873016,
+    "epoch": 115,
+    "f1_last": 0.6180555555555556,
+    "f1_macro": 0.7102439024390244,
+    "roc_auc": 0.5873015873015873,
+    "roc_auc_last": 0.5753968253968255,
     "n_trials": 100,
     "seed_spread": {
       "n_seeds": 10,
-      "f1_at_epoch_mean": 0.6259432061634045,
-      "f1_at_epoch_sd": 0.028250344501915096,
-      "auc_at_epoch_mean": 0.5607142857142857,
-      "auc_at_epoch_sd": 0.007257072340923391,
-      "f1_best_epoch_mean": 0.6776556776556777,
-      "f1_best_epoch_sd": 0.005309074215789385
-    }
+      "f1_at_epoch_mean": 0.660722109875295,
+      "f1_at_epoch_sd": 0.019155889663409052,
+      "auc_at_epoch_mean": 0.5845238095238094,
+      "auc_at_epoch_sd": 0.004601197653684126,
+      "f1_best_epoch_mean": 0.6992232645403377,
+      "f1_best_epoch_sd": 0.014227582348731909
+    },
+    "study": "dev-protocol v1.1, InductGCN 2-layer"
   },
   "GAT text-only": {
     "params": {

@@ -40,7 +40,13 @@ class _ProfFusion(nn.Module):
 
 
 class InducTGCN(nn.Module):
-    """Burdisso et al. baseline: one projection, one propagation step, linear classifier."""
+    """Burdisso et al. baseline: the two-layer GCN of their paper (arXiv 2307.00920, Eqs. 2-3) and code.
+
+    H1 = dropout(ReLU(A H0 W0)), Z = A H1 W1, with bias-free linear layers, as in `InducTGCN` of
+    idiap/Node_weighted_GCN_for_depression_detection (main.py): `Conv_0 = A @ H_0`,
+    `H_1 = get_H_1(Conv_0)`, `logits = node_emb2out(A @ H_1)`. Until 2026-11-29 this class skipped the
+    first propagation (Z = A ReLU(H0 W0) W1), which is a one-layer variant, not the published baseline.
+    """
 
     def __init__(self, n_vocab: int, n_prof: int = 0, hidden_dim: int = 64, dropout: float = 0.5, **_):
         super().__init__()
@@ -49,8 +55,8 @@ class InducTGCN(nn.Module):
         self.dropout = nn.Dropout(dropout)
 
     def forward(self, x, edge_index, edge_weight, prof, docs):
-        h = self.dropout(F.relu(self.projection(x)))
         a = torch.sparse_coo_tensor(edge_index, edge_weight, (x.shape[0], x.shape[0]))
+        h = self.dropout(F.relu(self.projection(torch.sparse.mm(a, x))))
         return self.classifier(torch.sparse.mm(a, h))[docs]
 
 

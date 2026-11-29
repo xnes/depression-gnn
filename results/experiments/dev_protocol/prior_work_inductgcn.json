@@ -11,19 +11,20 @@
     "weight_decay": 0.01,
     "m": 1.0
   },
-  "epoch": 218,
-  "f1_last": 0.5875,
-  "f1_macro": 0.7413213885778276,
-  "roc_auc": 0.6031746031746031,
-  "roc_auc_last": 0.5873015873015873,
-  "n_trials": 100,
+  "epoch": 147,
+  "f1_last": 0.5467032967032968,
+  "f1_macro": 0.6699999999999999,
+  "roc_auc": 0.6428571428571428,
+  "roc_auc_last": 0.6507936507936509,
+  "n_trials": 101,
   "seed_spread": {
     "n_seeds": 10,
-    "f1_at_epoch_mean": 0.6879278276116205,
-    "f1_at_epoch_sd": 0.025315609211060616,
-    "auc_at_epoch_mean": 0.6055555555555555,
-    "auc_at_epoch_sd": 0.005974386132611773,
-    "f1_best_epoch_mean": 0.7274825612118356,
-    "f1_best_epoch_sd": 0.032520973182709204
-  }
+    "f1_at_epoch_mean": 0.6026611933850337,
+    "f1_at_epoch_sd": 0.06281465437095272,
+    "auc_at_epoch_mean": 0.6527777777777779,
+    "auc_at_epoch_sd": 0.006274360436842016,
+    "f1_best_epoch_mean": 0.6804336557715565,
+    "f1_best_epoch_sd": 0.017653386636525232
+  },
+  "study": "dev-protocol v1.1, InductGCN 2-layer"
 }
