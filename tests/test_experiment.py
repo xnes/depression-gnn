@@ -56,6 +56,25 @@ def test_run_final(arch: str, graph: str, views: tuple) -> None:
         assert list(att.index) == list(test.ids)
 
 
+def test_inductgcn_is_two_layer_gcn() -> None:
+    """InducTGCN must compute Z = A ReLU(A X W0) W1 (Burdisso et al., Eqs. 2-3), not A ReLU(X W0) W1."""
+    from src.paper1_graph_model.models import InducTGCN
+    torch.manual_seed(0)
+    n, v = 7, 4
+    a = torch.rand(n, n) * (torch.rand(n, n) > 0.5)
+    x = torch.rand(n, v)
+    edge_index = a.nonzero().t()
+    edge_weight = a[edge_index[0], edge_index[1]]
+    docs = torch.arange(v, n)
+    model = InducTGCN(n_vocab=v, hidden_dim=3).eval()
+    out = model(x, edge_index, edge_weight, None, docs)
+    w0, w1 = model.projection.weight.t(), model.classifier.weight.t()
+    expected = (a @ torch.relu(a @ x @ w0) @ w1)[docs]
+    assert torch.allclose(out, expected, atol=1e-5)
+    one_layer = (a @ torch.relu(x @ w0) @ w1)[docs]
+    assert not torch.allclose(out, one_layer, atol=1e-5)
+
+
 def test_merge_cohorts() -> None:
     a, b = _cohort("a", 4, 1), _cohort("b", 3, 2)
     merged = ex.merge_cohorts("ab", a, b)
